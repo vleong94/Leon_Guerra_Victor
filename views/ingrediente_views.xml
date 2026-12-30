@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Ingredientes -->
+    <record id="view_sweeterp_ingrediente_list" model="ir.ui.view">
+        <field name="name">sweeterp.ingrediente.list</field>
+        <field name="model">sweeterp.ingrediente</field>
+        <field name="arch" type="xml">
+            <list string="Ingredientes">
+                <field name="nombre"/>
+                <field name="coste_kg"/>
+                <field name="alergenico"/>
+                <field name="es_decorativo"/>
+                <field name="proveedor_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Ingredientes -->
+    <record id="view_sweeterp_ingrediente_form" model="ir.ui.view">
+        <field name="name">sweeterp.ingrediente.form</field>
+        <field name="model">sweeterp.ingrediente</field>
+        <field name="arch" type="xml">
+            <form string="Ingrediente">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="coste_kg"/>
+                            <field name="proveedor_id"/>
+                        </group>
+                        <group>
+                            <field name="alergenico"/>
+                            <field name="es_decorativo"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de Ingredientes -->
+    <record id="action_sweeterp_ingrediente" model="ir.actions.act_window">
+        <field name="name">Ingredientes</field>
+        <field name="res_model">sweeterp.ingrediente</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

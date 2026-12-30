@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Pedidos -->
+    <record id="view_sweeterp_pedido_list" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.list</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <list string="Pedidos">
+                <field name="referencia"/>
+                <field name="cliente"/>
+                <field name="producto_id"/>
+                <field name="cantidad"/>
+                <field name="importe_total"/>
+                <field name="fecha"/>
+                <field name="fecha_entrega"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Pedidos -->
+    <record id="view_sweeterp_pedido_form" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.form</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <form string="Pedido">
+                <header>
+                    <button name="confirmar_pedido"
+                            string="Confirmar"
+                            type="object"
+                            class="btn-primary"
+                            invisible="estado != 'borrador'"/>
+                    <button name="marcar_preparado"
+                            string="Marcar preparado"
+                            type="object"
+                            class="btn-primary"
+                            invisible="estado != 'confirmado'"/>
+                    <button name="marcar_entregado"
+                            string="Marcar entregado"
+                            type="object"
+                            class="btn-success"
+                            invisible="estado != 'preparado'"/>
+                    <field name="estado"
+                           widget="statusbar"
+                           statusbar_visible="borrador,confirmado,preparado,entregado"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Datos del pedido">
+                            <field name="referencia"/>
+                            <field name="cliente"/>
+                            <field name="fecha"/>
+                            <field name="fecha_entrega"/>
+                        </group>
+                        <group string="Detalle y cálculo">
+                            <field name="producto_id"/>
+                            <field name="cantidad"/>
+                            <field name="importe_total" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Personalización creativa">
+                        <field name="dedicatoria" placeholder="Mensaje en fondant, temática, colores..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Pedidos por etapas (Odoo 19) -->
+    <record id="view_sweeterp_pedido_kanban" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.kanban</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong><field name="referencia"/></strong>
+                            <span class="fw-bold"><field name="importe_total"/> €</span>
+                        </div>
+                        <div class="text-muted">
+                            <field name="cliente"/>
+                        </div>
+                        <div class="mt-1">
+                            <field name="producto_id"/> (x<field name="cantidad"/>)
+                        </div>
+                        <div class="text-muted small mt-1">
+                            Entrega: <field name="fecha_entrega"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Acción de Pedidos -->
+    <record id="action_sweeterp_pedido" model="ir.actions.act_window">
+        <field name="name">Pedidos</field>
+        <field name="res_model">sweeterp.pedido</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

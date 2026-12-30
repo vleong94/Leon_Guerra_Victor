@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Productos -->
+    <record id="view_sweeterp_producto_list" model="ir.ui.view">
+        <field name="name">sweeterp.producto.list</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <list string="Productos">
+                <field name="nombre"/>
+                <field name="categoria_id"/>
+                <field name="nivel_creatividad"/>
+                <field name="precio"/>
+                <field name="coste_total"/>
+                <field name="stock"/>
+                <field name="disponible"/>
+                <field name="fecha_creacion"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Productos -->
+    <record id="view_sweeterp_producto_form" model="ir.ui.view">
+        <field name="name">sweeterp.producto.form</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <form string="Producto">
+                <header>
+                    <button name="alternar_disponibilidad"
+                            string="Cambiar disponibilidad"
+                            type="object"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="nombre"/>
+                            <field name="categoria_id"/>
+                            <field name="precio"/>
+                            <field name="coste_total" readonly="1"/>
+                            <field name="stock"/>
+                            <field name="disponible"/>
+                            <field name="fecha_creacion"/>
+                        </group>
+                        <group string="Repostería Creativa">
+                            <field name="nivel_creatividad"/>
+                            <field name="tematica"/>
+                            <field name="personalizable"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ingredientes">
+                            <field name="ingrediente_ids">
+                                <list>
+                                    <field name="nombre"/>
+                                    <field name="coste_kg"/>
+                                    <field name="alergenico"/>
+                                    <field name="es_decorativo"/>
+                                    <field name="proveedor_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Productos (Odoo 19) -->
+    <record id="view_sweeterp_producto_kanban" model="ir.ui.view">
+        <field name="name">sweeterp.producto.kanban</field>
+        <field name="model">sweeterp.producto</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong class="fs-6"><field name="nombre"/></strong>
+                            <field name="nivel_creatividad" widget="badge"/>
+                        </div>
+                        <div class="text-muted mb-1">
+                            <field name="categoria_id"/>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Precio: <strong><field name="precio"/> €</strong></span>
+                            <span>Stock: <strong><field name="stock"/></strong></span>
+                        </div>
+                        <div class="mt-2">
+                            <field name="ingrediente_ids" widget="many2many_tags"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Acción de Productos -->
+    <record id="action_sweeterp_producto" model="ir.actions.act_window">
+        <field name="name">Productos</field>
+        <field name="res_model">sweeterp.producto</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

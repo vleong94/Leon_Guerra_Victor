@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal -->
+    <menuitem id="menu_sweeterp_root"
+              name="SweetERP"
+              sequence="10"/>
+
+    <!-- Submenús -->
+    <menuitem id="menu_sweeterp_categorias"
+              name="Categorías"
+              parent="menu_sweeterp_root"
+              action="action_sweeterp_categoria"
+              sequence="10"/>
+
+    <menuitem id="menu_sweeterp_productos"
+              name="Productos"
+              parent="menu_sweeterp_root"
+              action="action_sweeterp_producto"
+              sequence="20"/>
+
+    <menuitem id="menu_sweeterp_ingredientes"
+              name="Ingredientes"
+              parent="menu_sweeterp_root"
+              action="action_sweeterp_ingrediente"
+              sequence="30"/>
+
+    <menuitem id="menu_sweeterp_pedidos"
+              name="Pedidos"
+              parent="menu_sweeterp_root"
+              action="action_sweeterp_pedido"
+              sequence="40"/>
+
+    <menuitem id="menu_sweeterp_proveedores"
+              name="Proveedores"
+              parent="menu_sweeterp_root"
+              action="action_sweeterp_proveedor"
+              sequence="50"/>
+</odoo>

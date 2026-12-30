@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Categorías -->
+    <record id="view_sweeterp_categoria_list" model="ir.ui.view">
+        <field name="name">sweeterp.categoria.list</field>
+        <field name="model">sweeterp.categoria</field>
+        <field name="arch" type="xml">
+            <list string="Categorías">
+                <field name="nombre"/>
+                <field name="numero_productos"/>
+                <field name="activa"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Categorías -->
+    <record id="view_sweeterp_categoria_form" model="ir.ui.view">
+        <field name="name">sweeterp.categoria.form</field>
+        <field name="model">sweeterp.categoria</field>
+        <field name="arch" type="xml">
+            <form string="Categoría">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="activa"/>
+                        </group>
+                        <group>
+                            <field name="numero_productos" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                    </group>
+                    <notebook>
+                        <page string="Productos de esta categoría">
+                            <field name="producto_ids" readonly="1">
+                                <list>
+                                    <field name="nombre"/>
+                                    <field name="nivel_creatividad"/>
+                                    <field name="precio"/>
+                                    <field name="stock"/>
+                                    <field name="disponible"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de Categorías -->
+    <record id="action_sweeterp_categoria" model="ir.actions.act_window">
+        <field name="name">Categorías</field>
+        <field name="res_model">sweeterp.categoria</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

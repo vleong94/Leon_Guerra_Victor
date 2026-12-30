@@ -15,7 +15,13 @@
     'category': 'Sales',
     'depends': ['base'],
     'data': [
-        # En el Paso 4 añadiremos aquí seguridad, vistas y menús
+        'security/ir.model.access.csv',
+        'views/categoria_views.xml',
+        'views/proveedor_views.xml',
+        'views/ingrediente_views.xml',
+        'views/producto_views.xml',
+        'views/pedido_views.xml',
+        'views/menu_views.xml',
     ],
     'demo': [
         # En el Paso 5 añadiremos aquí los registros demo obligatorios y creativos
