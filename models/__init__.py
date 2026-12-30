@@ -1,2 +1,6 @@
 # -*- coding: utf-8 -*-
-# Aquí importaremos los modelos en el Paso 3
+from . import categoria
+from . import proveedor
+from . import ingrediente
+from . import producto
+from . import pedido
