@@ -24,7 +24,7 @@
         'views/menu_views.xml',
     ],
     'demo': [
-        # En el Paso 5 añadiremos aquí los registros demo obligatorios y creativos
+        'demo/sweeterp_demo.xml',
     ],
     'installable': True,
     'application': True,

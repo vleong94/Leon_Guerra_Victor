@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. CATEGORÍAS OBLIGATORIAS -->
+        <record id="cat_tartas" model="sweeterp.categoria">
+            <field name="nombre">Tartas</field>
+            <field name="descripcion">Tartas artesanales y esculturas en fondant para celebraciones.</field>
+            <field name="activa" eval="True"/>
+        </record>
+
+        <record id="cat_cupcakes" model="sweeterp.categoria">
+            <field name="nombre">Cupcakes</field>
+            <field name="descripcion">Cupcakes decorados a mano con crema de mantequilla y toppings creativos.</field>
+            <field name="activa" eval="True"/>
+        </record>
+
+        <record id="cat_galletas" model="sweeterp.categoria">
+            <field name="nombre">Galletas</field>
+            <field name="descripcion">Galletas artesanales y decoradas con glasa real.</field>
+            <field name="activa" eval="True"/>
+        </record>
+
+        <!-- 2. PROVEEDORES (MODELO PROPIO - INICIAL L) -->
+        <record id="prov_harinas" model="sweeterp.proveedor">
+            <field name="nombre">Molinos Artesanales del Norte S.L.</field>
+            <field name="cif">B12345678</field>
+            <field name="telefono">+34 910 223 344</field>
+            <field name="email">pedidos@molinosnorte.es</field>
+            <field name="especialidad">materias_primas</field>
+            <field name="plazo_entrega_dias">2</field>
+            <field name="activo" eval="True"/>
+        </record>
+
+        <record id="prov_cacao" model="sweeterp.proveedor">
+            <field name="nombre">Cacaos y Coberturas Belgas S.A.</field>
+            <field name="cif">A87654321</field>
+            <field name="telefono">+34 911 556 677</field>
+            <field name="email">ventas@cacaosbelgas.es</field>
+            <field name="especialidad">chocolateria</field>
+            <field name="plazo_entrega_dias">3</field>
+            <field name="activo" eval="True"/>
+        </record>
+
+        <record id="prov_decoracion" model="sweeterp.proveedor">
+            <field name="nombre">ArteFondant &amp; Color S.L.</field>
+            <field name="cif">B45678912</field>
+            <field name="telefono">+34 912 889 900</field>
+            <field name="email">hola@artefondant.es</field>
+            <field name="especialidad">decoracion</field>
+            <field name="plazo_entrega_dias">1</field>
+            <field name="activo" eval="True"/>
+        </record>
+
+        <!-- 3. INGREDIENTES OBLIGATORIOS + REPOSTERÍA CREATIVA -->
+        <record id="ing_harina" model="sweeterp.ingrediente">
+            <field name="nombre">Harina</field>
+            <field name="coste_kg">1.40</field>
+            <field name="alergenico" eval="True"/>
+            <field name="es_decorativo" eval="False"/>
+            <field name="proveedor_id" ref="prov_harinas"/>
+        </record>
+
+        <record id="ing_azucar" model="sweeterp.ingrediente">
+            <field name="nombre">Azúcar</field>
+            <field name="coste_kg">1.20</field>
+            <field name="alergenico" eval="False"/>
+            <field name="es_decorativo" eval="False"/>
+            <field name="proveedor_id" ref="prov_harinas"/>
+        </record>
+
+        <record id="ing_chocolate" model="sweeterp.ingrediente">
+            <field name="nombre">Chocolate</field>
+            <field name="coste_kg">14.50</field>
+            <field name="alergenico" eval="True"/>
+            <field name="es_decorativo" eval="False"/>
+            <field name="proveedor_id" ref="prov_cacao"/>
+        </record>
+
+        <record id="ing_mantequilla" model="sweeterp.ingrediente">
+            <field name="nombre">Mantequilla</field>
+            <field name="coste_kg">8.20</field>
+            <field name="alergenico" eval="True"/>
+            <field name="es_decorativo" eval="False"/>
+            <field name="proveedor_id" ref="prov_harinas"/>
+        </record>
+
+        <record id="ing_leche" model="sweeterp.ingrediente">
+            <field name="nombre">Leche</field>
+            <field name="coste_kg">1.10</field>
+            <field name="alergenico" eval="True"/>
+            <field name="es_decorativo" eval="False"/>
+            <field name="proveedor_id" ref="prov_harinas"/>
+        </record>
+
+        <record id="ing_fondant" model="sweeterp.ingrediente">
+            <field name="nombre">Fondant elástico</field>
+            <field name="coste_kg">9.80</field>
+            <field name="alergenico" eval="False"/>
+            <field name="es_decorativo" eval="True"/>
+            <field name="proveedor_id" ref="prov_decoracion"/>
+        </record>
+
+        <!-- 4. PRODUCTOS OBLIGATORIOS + ESPECIALIDAD CREATIVA -->
+        <record id="prod_tarta_chocolate" model="sweeterp.producto">
+            <field name="nombre">Tarta de Chocolate</field>
+            <field name="precio">34.50</field>
+            <field name="stock">8</field>
+            <field name="disponible" eval="True"/>
+            <field name="fecha_creacion">2026-12-20</field>
+            <field name="nivel_creatividad">artistico</field>
+            <field name="tematica">Drip cake con figuras en fondant</field>
+            <field name="personalizable" eval="True"/>
+            <field name="categoria_id" ref="cat_tartas"/>
+            <field name="ingrediente_ids" eval="[(6, 0, [ref('ing_harina'), ref('ing_azucar'), ref('ing_chocolate'), ref('ing_mantequilla'), ref('ing_leche'), ref('ing_fondant')])]"/>
+        </record>
+
+        <record id="prod_cupcake_oreo" model="sweeterp.producto">
+            <field name="nombre">Cupcake Oreo</field>
+            <field name="precio">4.20</field>
+            <field name="stock">24</field>
+            <field name="disponible" eval="True"/>
+            <field name="fecha_creacion">2026-12-22</field>
+            <field name="nivel_creatividad">intermedio</field>
+            <field name="tematica">Buttercream bicolor con galleta</field>
+            <field name="personalizable" eval="True"/>
+            <field name="categoria_id" ref="cat_cupcakes"/>
+            <field name="ingrediente_ids" eval="[(6, 0, [ref('ing_harina'), ref('ing_azucar'), ref('ing_chocolate'), ref('ing_mantequilla'), ref('ing_leche')])]"/>
+        </record>
+
+        <record id="prod_galleta_red_velvet" model="sweeterp.producto">
+            <field name="nombre">Galleta Red Velvet</field>
+            <field name="precio">3.10</field>
+            <field name="stock">30</field>
+            <field name="disponible" eval="True"/>
+            <field name="fecha_creacion">2026-12-24</field>
+            <field name="nivel_creatividad">basico</field>
+            <field name="tematica">Glasa real navideña</field>
+            <field name="personalizable" eval="False"/>
+            <field name="categoria_id" ref="cat_galletas"/>
+            <field name="ingrediente_ids" eval="[(6, 0, [ref('ing_harina'), ref('ing_azucar'), ref('ing_chocolate'), ref('ing_mantequilla')])]"/>
+        </record>
+
+        <!-- 5. PEDIDOS DE EJEMPLO PARA PROBAR KANBAN Y BOTONES -->
+        <record id="ped_001" model="sweeterp.pedido">
+            <field name="referencia">PED-2026-001</field>
+            <field name="cliente">Laura Martínez</field>
+            <field name="fecha">2026-12-28</field>
+            <field name="fecha_entrega">2026-12-31</field>
+            <field name="estado">borrador</field>
+            <field name="cantidad">1</field>
+            <field name="dedicatoria">Feliz Año Nuevo 2027 en letras doradas</field>
+            <field name="producto_id" ref="prod_tarta_chocolate"/>
+        </record>
+
+        <record id="ped_002" model="sweeterp.pedido">
+            <field name="referencia">PED-2026-002</field>
+            <field name="cliente">Carlos Ruiz</field>
+            <field name="fecha">2026-12-27</field>
+            <field name="fecha_entrega">2026-12-30</field>
+            <field name="estado">confirmado</field>
+            <field name="cantidad">12</field>
+            <field name="dedicatoria">Caja regalo corporativa con lazo azul</field>
+            <field name="producto_id" ref="prod_cupcake_oreo"/>
+        </record>
+    </data>
+</odoo>
